@@ -1,0 +1,275 @@
+Python 3.9.6
+External graph6 input supplied
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Lean flags --trust=0 -DwarningAsError=true
+OK Residual151.lean
+'Casibus.Erdos151.Residual.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casibus.Erdos151.Residual.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK NewBasic.lean
+OK Link.lean
+'Casibus.Erdos151.Residual.residualViaLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casibus.Erdos151.Residual.linkSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Casibus.Erdos151.Residual.residualViaRamsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK NewCounting.lean
+OK NewCharge.lean
+'Th14.triangleTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK NewColor.lean
+OK NewCore.lean
+'Th14.getCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK NewLinks.lean
+'Th14.allLinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK NewRank.lean
+'Th14.massOfMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK NewEnd.lean
+'Th14.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Shared.lean
+OK AltCut.lean
+'Th14.mixedCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK AltDefs.lean
+OK AltEight.lean
+'Th14.allEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK AltSquare.lean
+OK Assembly.lean
+OK MarkDef.lean
+OK NoCycle.lean
+'Th14.noCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK AltExtract.lean
+'Th14.AltExtract.extractAlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK AltGap.lean
+'Th14.Alt.gap_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK AltRows.lean
+'Th14.rowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Extend.lean
+OK MarkLabels.lean
+'Th14.labels2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.labels3' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK MarkPair.lean
+'Th14.markZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.markThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.markLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Triple.lean
+'Th14.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Leaf.lean
+'Th14.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK AltRank.lean
+'Th14.altRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Criteria.lean
+'Th14.criterionA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.criterionB' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Ramsey.lean
+'Th14.onSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Statement.lean
+'Th14.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK MarkCore.lean
+'Th14.markCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Threshold.lean
+'Th14.threeMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Main151.lean
+'Th14.excludeRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.forceDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.at72' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Conclusion.lean
+'Th14.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.exactMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.erdos72_73' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Audit.lean
+def Th14.Transversal : {numV : Nat} → Graph numV → SetV numV → Prop :=
+fun {numV} g T =>
+  ∀ (C : SetV numV),
+    2 ≤ card C →
+      (∀ (x y : Fin numV), C x → C y → x ≠ y → g x y) →
+        (∀ (D : SetV numV), sub C D → (∀ (x y : Fin numV), D x → D y → x ≠ y → g x y) → sub D C) → ∃ x, C x ∧ T x
+def Th14.K4Free : {numV : Nat} → (Fin numV → Fin numV → Prop) → Prop :=
+fun {numV} g => ∀ (a b c d : Fin numV), g a b → g a c → g a d → g b c → g b d → g c d → False
+def Th14.triFree : {n : Nat} → Graph n → Prop :=
+fun {n} g => ∀ (a b c : Fin n), g a b → g b c → g c a → False
+def Th14.indep : {numV : Nat} → (Fin numV → Fin numV → Prop) → (Fin numV → Prop) → Prop :=
+fun {numV} g A => ∀ (x y : Fin numV), A x → A y → ¬g x y
+def Th14.Guarantee : Nat → Nat → Prop :=
+fun n k => ∀ (j : Graph n), Sym j → Irr j → triFree j → ∃ B, indep j B ∧ k ≤ card B
+def Th14.H : Nat → Nat :=
+fun n => best n n
+def Th14.ExactH : Nat → Nat → Prop :=
+fun n k => Guarantee n k ∧ ¬Guarantee n (k + 1)
+Th14.characterize (n k : Nat) : Guarantee n k ↔ k ≤ H n
+Th14.threeMarks {n : Nat} (r7 : Guarantee 23 7) (r8 : Guarantee 28 8) (r10 : Guarantee 41 10) : Marked41 n
+Th14.forceDirect {n : Nat} (r7 : Guarantee 23 7) (r8 : Guarantee 28 8) (r10 : Guarantee 41 10) (hn : 72 ≤ n)
+  (g : Graph n) (sg : Sym g) (ig : Irr g) (k4 : K4Free g) (nc : ¬Colorable g) : Free14 g
+Th14.direct {n : Nat} (r7 : Guarantee 23 7) (r8 : Guarantee 28 8) (r10 : Guarantee 41 10) (hn : 72 ≤ n) (k : Nat)
+  (hk : k ≤ 14) (guarantee : Guarantee n k) (g : Graph n) (sg : Sym g) (ig : Irr g) (k4 : K4Free g) :
+  ∃ T, Transversal g T ∧ card T ≤ n - k
+Th14.uniform {n : Nat} (r7 : Guarantee 23 7) (r8 : Guarantee 28 8) (r10 : Guarantee 41 10) (hn : 72 ≤ n) (g : Graph n)
+  (sg : Sym g) (ig : Irr g) (k4 : K4Free g) : ∃ T, Transversal g T ∧ card T ≤ n - min (H n) 14
+Th14.erdos72_73 {n : Nat} (r7 : Guarantee 23 7) (r8 : Guarantee 28 8) (r10 : Guarantee 41 10)
+  (witness : ¬Guarantee 73 15) (hn : 72 ≤ n) (hu : n ≤ 73) (g : Graph n) (sg : Sym g) (ig : Irr g) (k4 : K4Free g) :
+  ∃ T, Transversal g T ∧ card T ≤ n - H n
+Th14.at72 (r7 : Guarantee 23 7) (r8 : Guarantee 28 8) (r10 : Guarantee 41 10) (h14 : Guarantee 72 14) (g : Graph 72)
+  (sg : Sym g) (ig : Irr g) (k4 : K4Free g) : ∃ T, Transversal g T ∧ card T ≤ 58
+OK Stage71.lean
+def Th14.Stage71.Ten : Nat → Prop :=
+fun n =>
+  ∀ (g : Graph n) (U : SetV n) (P : Marks n),
+    Sym g → Irr g → K4Free g → 41 ≤ card U → suitable g U P → ∃ T, sub T U ∧ 10 ≤ card T ∧ free g T ∧ avoids P T
+def Th14.Stage71.Supply : Nat → Prop :=
+fun n =>
+  ∀ (g f : Graph n),
+    71 ≤ n →
+      Base g f →
+        Minimal f →
+          ∀ (a : Vert) (J : SetV n),
+            sub J (f a) →
+              indep g J →
+                ∀ (x y z : Vert),
+                  J x →
+                    J y →
+                      J z →
+                        x ≠ y →
+                          x ≠ z →
+                            y ≠ z →
+                              7 ≤ total g J a x y z →
+                                ∃ U P,
+                                  41 ≤ card U ∧
+                                    suitable g U P ∧
+                                      (∀ (i : Vert), U i → ¬(i = a ∨ leaves x y z i ∨ g a i ∧ ¬J i)) ∧
+                                        (∀ (b : Vert), leaves x y z b → ∀ (i : Vert), U i → ¬lone g b i) ∧
+                                          ∀ (b : Vert),
+                                            leaves x y z b →
+                                              ∀ (i j : Vert), U i → U j → g b i → g b j → g i j → marked P i j
+Th14.Stage71.conditional71 (ten : Ten 71) (res : Supply 71) (w : ¬Guarantee 73 15) (g : Graph 71) (sg : Sym g)
+  (ig : Irr g) (k4 : K4Free g) : ∃ T, Transversal g T ∧ card T ≤ 71 - H 71
+'Th14.Stage71.derive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.Stage71.forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.Stage71.conditional71' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK LabelsFour.lean
+'Th14.Stage71.labelsFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Leaf71Core.lean
+'Th14.Stage71.LeafLocal.isolatedEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK PairTypes.lean
+OK SupTypes.lean
+OK CoverTypes.lean
+OK PairCore.lean
+'Th14.Stage71.extractPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Pick71.lean
+'Th14.Stage71.pickTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.Stage71.pickEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Adapt71Base.lean
+OK Leaf71.lean
+'Th14.Stage71.options' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SupPlan.lean
+OK Block71.lean
+'Th14.Stage71.blockLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.Stage71.hitsShield' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.Stage71.blockShield' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Reserve71.lean
+'Th14.Stage71.reservePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Adapt71Path.lean
+'Th14.Stage71.adaptersOfFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Leaf71Finish.lean
+'Th14.Stage71.Construction.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SupChain.lean
+OK Mixed71.lean
+'Th14.Stage71.mixedFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Adapt71.lean
+'Th14.Stage71.adapters' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SupSelect.lean
+'Th14.Stage71.Construction.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SixEight.lean
+'Th14.Stage71.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.Stage71.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Supply71.lean
+'Th14.Stage71.supply71' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Final71.lean
+'Th14.Stage71.ten71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.Stage71.supply71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.Stage71.force71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.Stage71.uniform71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Th14.Stage71.erdos71_73' depends on axioms: [propext, Classical.choice, Quot.sound]
+Th14.Stage71.uniform71 {n : Nat} (r6 : Guarantee 18 6) (r8 : Guarantee 28 8) (r10 : Guarantee 41 10) (hn : 71 ≤ n)
+  (g : Graph n) (sg : Sym g) (ig : Irr g) (k4 : K4Free g) : ∃ T, Transversal g T ∧ card T ≤ n - min (H n) 14
+Th14.Stage71.erdos71_73 {n : Nat} (r6 : Guarantee 18 6) (r8 : Guarantee 28 8) (r10 : Guarantee 41 10)
+  (w : ¬Guarantee 73 15) (hn : 71 ≤ n) (hu : n ≤ 73) (g : Graph n) (sg : Sym g) (ig : Irr g) (k4 : K4Free g) :
+  ∃ T, Transversal g T ∧ card T ≤ n - H n
+PASS  57 modules compiled from source.
+PASS  Audited axiom reports match [propext, Classical.choice, Quot.sound]
+ASSUMED  Guarantee 18 6, Guarantee 28 8 and Guarantee 41 10 in the final bounds.
+ASSUMED  The exact orders 71 to 73 theorem also takes the negation of Guarantee 73 15.
+Rejected as expected in Final71.lean (hu : n ≤ 74) | Control.lean:67:77: error: Application type mismatch
+Rejected as expected in Final71.lean (hn : 70 ≤ n) (hu | Control.lean:68:32: error: Application type mismatch
+Rejected as expected in Final71.lean ¬Guarantee 73 16 | Control.lean:67:48: error: Application type mismatch
+Rejected as expected in Final71.lean Guarantee 42 10) : Ten | Control.lean:21:66: error: Application type mismatch
+Rejected as expected in Final71.lean (r6 : Guarantee 19 6) (r8 : Guarantee 28 8) (r10 : Guarantee 41 10) : Ten | Control.lean:33:18: error: Application type mismatch
+Rejected as expected in Final71.lean (r8 : Guarantee 29 8) (r10 : Guarantee 41 10) : Ten | Control.lean:33:21: error: Application type mismatch
+Rejected as expected in Stage71.lean (ten : True) | Control.lean:306:32: error: Application type mismatch
+Rejected as expected in Stage71.lean (res : True) | Control.lean:306:36: error: Application type mismatch
+Rejected as expected in Stage71.lean 40 ≤ card U ∧ suitable | Control.lean:75:66: error: Application type mismatch
+Rejected as expected in Main151.lean (hn : 71 ≤ n) (g : Graph n) | Control.lean:38:34: error: Application type mismatch
+Rejected as expected in Main151.lean (hk : k ≤ 15) | Control.lean:54:19: error: omega could not prove the goal
+Rejected as expected in Main151.lean card T ≤ 57 | Control.lean:60:2: error: Type mismatch
+Rejected as expected in Threshold.lean Guarantee 42 10 | Control.lean:20:38: error: Application type mismatch
+Rejected as expected in Threshold.lean Guarantee 24 7 | Control.lean:23:32: error: Application type mismatch
+Rejected as expected in Threshold.lean Guarantee 29 8 | Control.lean:22:32: error: Application type mismatch
+Rejected as expected in Conclusion.lean (hu : n ≤ 74) | Control.lean:64:83: error: Application type mismatch
+Rejected as expected in Conclusion.lean ¬Guarantee 73 16 | Control.lean:64:54: error: Application type mismatch
+PASS  All 17 altered proofs were rejected.
+Checking controlIndependiente.py
+marcas | extensiones | sin K4 | sin K4 y sin etiquetado
+01 02 03 04 | 64 | 41 | 0
+01 02 03 34 | 64 | 44 | 0
+01 02 03 45 | 2048 | 1212 | 0
+01 12 23 03 | 4 | 3 | 0
+01 12 23 34 | 64 | 46 | 0
+01 12 23 45 | 2048 | 1239 | 0
+01 12 34 45 | 2048 | 1272 | 0
+01 12 34 56 | 131072 | 63615 | 0
+01 23 45 67 | 16777216 | 5947065 | 0
+TOTAL | 16914628 | 6014537 | 0
+Checking verificar40.py
+Precoloraciones según los extremos vistos desde z {0: 3642, 1: 6870, 2: 2468}
+Triángulos en los conjuntos iniciales 21665
+Desigualdades locales {'reserva ordinaria': 550, 'z sin pareja': 85, 'dos ceros': 25, 'valores dos y uno': 80}
+Etiquetados admisibles del pentágono en el caso ajustado 20
+Todos los controles locales superados.
+Checking verificar4marcas.py
+Grados por componentes ((1, 1, 1, 1, 4),) ramas cerradas por K4 o etiquetas (14, 20)
+Grados por componentes ((1, 1, 1, 2, 3),) ramas cerradas por K4 o etiquetas (2, 6)
+Grados por componentes ((1, 1), (1, 1, 1, 3)) ramas cerradas por K4 o etiquetas (16, 23)
+Grados por componentes ((2, 2, 2, 2),) ramas cerradas por K4 o etiquetas (1, 2)
+Grados por componentes ((1, 1, 2, 2, 2),) ramas cerradas por K4 o etiquetas (0, 1)
+Grados por componentes ((1, 1), (1, 1, 2, 2)) ramas cerradas por K4 o etiquetas (17, 23)
+Grados por componentes ((1, 1, 2), (1, 1, 2)) ramas cerradas por K4 o etiquetas (13, 45)
+Grados por componentes ((1, 1), (1, 1), (1, 1, 2)) ramas cerradas por K4 o etiquetas (119, 217)
+Grados por componentes ((1, 1), (1, 1), (1, 1), (1, 1)) ramas cerradas por K4 o etiquetas (5756, 18857)
+Reservas {'c>=3': 55, 'repartos c>=6': 70, 'p(z)<=1, con pareja': 5, 'p(z)<=1, sin pareja': 5}
+Triángulos iniciales por número de auxiliares {0: 27, 1: 329, 2: 3765, 3: 19293}
+Checking verificar71.py
+Hojas de 4 puntos {'reserva': 22, 'P4': 12, 'bipartito completo': 7}
+Hojas de 5 puntos {'reserva': 366, 'bipartito completo': 10, 'C5': 12}
+Hojas de 6 puntos {'reserva': 5779, 'bipartito completo': 10}
+Elecciones sin cierre forzado de triángulo 85
+Particiones de extremos {'ampliable': 51, 'punto de las tres hojas': 36}
+Disposiciones cruzadas para P4 inducido y dos parejas 15
+Controles locales superados.
+Checking verificar72.py
+Enlaces sin triángulos de siete puntos verificados 133501
+Etiquetados de extremos por tipo {'ninguna': 1, 'una': 1, 'dos incidentes': 2, 'dos disjuntas': 15, 'camino': 7, 'estrella': 7, 'camino y pareja': 103, 'tres disjuntas': 2827}
+Extensiones del criterio A con dos testigos 827
+Patrones de vecindad y eliminación de marcas 45319
+Costes de dos reservas en orden 41 3404
+Conservación del tercer punto y alternativa forzada 1987 1053
+Único perfil extremo (extremos, p, ordinarios, marcas) {(6, 3, 2, 3)}
+Reservas de tres vértices en grafos etiquetados {(4, 'libre'): 23, (4, 'alternativas'): 15, (4, 'C4'): 3, (5, 'libre'): 376, (5, 'alternativas'): 12, (6, 'libre'): 5789}
+Enlaces del caso C4 y sus conexiones 1029
+Opciones comprobadas para evitar el cierre de un triángulo 153468
+Perfiles de disponibilidad de cada hoja 161
+Cotas de borrado en los perfiles que infringirían (1) 93897
+Perfiles posibles de los triángulos [(2, 4, 4), (3, 3, 3)]
+Controles locales superados.
+PASS  All 5 auxiliary Python checks completed.
+n=73 edges=486 triangles=0 independent_14=246029 independent_15=0 alpha=14
+n=72 edges=473 triangles=0 independent_14=216384 independent_15=0 alpha=14
+n=71 edges=459 triangles=0 independent_14=178885 independent_15=0 alpha=14
+PASS  External witness checked in Python at orders 73, 72 and 71.
+The witness check is independent of Lean. It does not discharge a Lean hypothesis.
+PASS  All requested checks completed.

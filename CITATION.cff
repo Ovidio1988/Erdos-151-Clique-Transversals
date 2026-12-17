@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the research note and identify the revision used."
+title: "Clique transversals from order 71 in K₄-free graphs"
+authors:
+  - family-names: "Ibáñez Sánchez"
+    given-names: "Carlos"
+    affiliation: "Casibus Perplexis"
+version: "4.0.0"
+date-released: 2026-12-17
+repository-code: "https://github.com/Ovidio1988/Erdos-151-Clique-Transversals"
+abstract: "A partial result on Erdős problem 151 for K4-free graphs. Lean 4.37.0 checks the implications with explicit numerical Ramsey inputs. The result gives the proposed bound for n = 71, 72 and 73. Developed with extensive AI assistance."
+doi: "10.5281/zenodo.25332928"
